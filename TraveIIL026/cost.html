@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="./S__20307981.jpg">
+
+<title>คำนวณค่าใช้จ่าย | Travelly</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="index.html"> <img height="50px" width="50%" src="./S__20307981-removebg-preview.png"> Travelly</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+
+<li class="nav-item"><a class="nav-link" href="search.html">ค้นหาเส้นทาง</a></li>
+
+<li class="nav-item"><a class="nav-link" href="detail.html">สถานที่</a></li>
+
+<li class="nav-item"><a class="nav-link active" href="cost.html">ค่าใช้จ่าย</a></li>
+
+<li class="nav-item"><a class="nav-link" href="record.html">บันทึก</a></li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<section class="container py-5">
+
+<h2 class="text-center mb-4">
+
+💰 คำนวณค่าใช้จ่ายในการเดินทาง
+
+</h2>
+
+<div class="cost-box">
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label>🏨 ค่าที่พัก</label>
+
+<input type="number" id="hotel" class="form-control" placeholder="บาท">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>🍜 ค่าอาหาร</label>
+
+<input type="number" id="food" class="form-control" placeholder="บาท">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>⛽ ค่าน้ำมัน</label>
+
+<input type="number" id="fuel" class="form-control" placeholder="บาท">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>🛣️ ค่าทางด่วน</label>
+
+<input type="number" id="toll" class="form-control" placeholder="บาท">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>🎫 ค่าเข้าชม</label>
+
+<input type="number" id="ticket" class="form-control" placeholder="บาท">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>👨‍👩‍👧 จำนวนผู้เดินทาง</label>
+
+<input type="number" id="people" class="form-control" value="1">
+
+</div>
+
+</div>
+
+<div class="text-center mt-3">
+
+<button class="btn btn-success" onclick="calculateCost()">
+
+คำนวณ
+
+</button>
+
+<button class="btn btn-danger" onclick="resetForm()">
+
+ล้างข้อมูล
+
+</button>
+
+</div>
+
+<hr>
+
+<div id="result" class="mt-4"></div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 TravelGo
+
+</footer>
+
+<script>
+
+function calculateCost(){
+
+let hotel=parseFloat(document.getElementById("hotel").value)||0;
+
+let food=parseFloat(document.getElementById("food").value)||0;
+
+let fuel=parseFloat(document.getElementById("fuel").value)||0;
+
+let toll=parseFloat(document.getElementById("toll").value)||0;
+
+let ticket=parseFloat(document.getElementById("ticket").value)||0;
+
+let people=parseInt(document.getElementById("people").value)||1;
+
+let total=hotel+food+fuel+toll+ticket;
+
+let average=total/people;
+
+document.getElementById("result").innerHTML=`
+
+<div class="alert alert-success">
+
+<h3>📊 สรุปค่าใช้จ่าย</h3>
+
+<hr>
+
+<p><strong>ค่าใช้จ่ายรวม :</strong> ${total.toLocaleString()} บาท</p>
+
+<p><strong>เฉลี่ยต่อคน :</strong> ${average.toLocaleString()} บาท</p>
+
+<p><strong>จำนวนผู้เดินทาง :</strong> ${people} คน</p>
+
+</div>
+
+`;
+
+}
+
+function resetForm(){
+
+document.getElementById("hotel").value="";
+
+document.getElementById("food").value="";
+
+document.getElementById("fuel").value="";
+
+document.getElementById("toll").value="";
+
+document.getElementById("ticket").value="";
+
+document.getElementById("people").value=1;
+
+document.getElementById("result").innerHTML="";
+
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

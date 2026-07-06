@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>  รายละเอียดสถานที่ |  Travelly</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="index.html">  <img height="50px" width="50%" src="./S__20307981-removebg-preview.png"> Travelly</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+
+<li class="nav-item"><a class="nav-link" href="search.html">ค้นหาเส้นทาง</a></li>
+
+<li class="nav-item"><a class="nav-link active" href="detail.html">สถานที่</a></li>
+
+<li class="nav-item"><a class="nav-link" href="cost.html">ค่าใช้จ่าย</a></li>
+
+<li class="nav-item"><a class="nav-link" href="record.html">บันทึก</a></li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- Banner -->
+
+<section class="hero">
+
+<div class="container text-center">
+
+<h1>🏝️ เกาะล้าน</h1>
+
+<p>ทะเลสวย น้ำใส เดินทางสะดวก เหมาะสำหรับพักผ่อน</p>
+
+</div>
+
+</section>
+
+<div class="container py-5">
+
+<div class="row">
+
+<div class="col-lg-7">
+
+<img
+
+src="./เกาะล้าน1.jpg"
+
+class="img-fluid rounded shadow">
+
+</div>
+
+<div class="col-lg-5">
+
+<div class="card shadow border-0">
+
+<div class="card-body">
+
+<h2>ข้อมูลสถานที่</h2>
+
+<hr>
+
+<p>⭐⭐⭐⭐⭐ (4.9/5)</p>
+
+<p><strong>จังหวัด :</strong> ชลบุรี</p>
+
+<p><strong>เวลาเปิด :</strong> เปิดทุกวัน 06:00 - 18:00 น.</p>
+
+<p><strong>ค่าเข้าชม :</strong> ฟรี</p>
+
+<p>
+
+เกาะล้านเป็นแหล่งท่องเที่ยวยอดนิยม
+
+มีชายหาดสวยหลายแห่ง
+
+น้ำทะเลใส
+
+สามารถดำน้ำ
+
+เล่นเจ็ตสกี
+
+และพักรีสอร์ตริมทะเลได้
+
+</p>
+
+<button class="btn btn-danger w-100" onclick="favorite()">
+
+❤️ เพิ่มในรายการโปรด
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Google Map -->
+
+<div class="row mt-5">
+
+<div class="col-lg-12">
+
+<h2 class="mb-3">
+
+📍 แผนที่
+
+</h2>
+
+<iframe
+
+width="100%"
+
+height="450"
+
+style="border:0;border-radius:15px;"
+
+loading="lazy"
+
+allowfullscreen
+
+src="https://maps.google.com/maps?q=Koh%20Larn&t=&z=13&ie=UTF8&iwloc=&output=embed">
+
+</iframe>
+
+</div>
+
+</div>
+
+<!-- รีวิว -->
+
+<div class="mt-5">
+
+<h2>
+
+⭐ รีวิวจากนักท่องเที่ยว
+
+</h2>
+
+<div class="card mt-3">
+
+<div class="card-body">
+
+<h5>สมชาย</h5>
+
+<p>⭐⭐⭐⭐⭐</p>
+
+<p>
+
+ทะเลสวยมาก น้ำใส เดินทางง่าย
+
+เหมาะกับการพักผ่อนช่วงวันหยุด
+
+</p>
+
+</div>
+
+</div>
+
+<div class="card mt-3">
+
+<div class="card-body">
+
+<h5>กัญญา</h5>
+
+<p>⭐⭐⭐⭐⭐</p>
+
+<p>
+
+อาหารทะเลอร่อย
+
+บรรยากาศดี
+
+ถ่ายรูปสวยทุกมุม
+
+</p>
+
+</div>
+
+</div>
+
+<div class="card mt-3">
+
+<div class="card-body">
+
+<h5>ธนกร</h5>
+
+<p>⭐⭐⭐⭐☆</p>
+
+<p>
+
+คนค่อนข้างเยอะวันเสาร์อาทิตย์
+
+แต่โดยรวมประทับใจมาก
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 TravelGo
+
+</footer>
+
+<script>
+
+function favorite(){
+
+alert("เพิ่มเกาะล้านลงในรายการโปรดเรียบร้อย ❤️");
+
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

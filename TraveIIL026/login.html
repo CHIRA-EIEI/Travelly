@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+
+    <title>เข้าสู่ระบบ | Travelly</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body{
+            font-family:'Kanit',sans-serif;
+            background:linear-gradient(135deg,#2563eb,#38bdf8);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .login-card{
+            width:420px;
+            background:#fff;
+            border-radius:20px;
+            padding:40px;
+            box-shadow:0 15px 40px rgba(0,0,0,.2);
+            animation:fadeUp .7s;
+        }
+
+        .logo{
+            font-size:60px;
+        }
+
+        .form-control{
+            border-radius:12px;
+            height:50px;
+        }
+
+        .btn-login{
+            width:100%;
+            height:50px;
+            border-radius:12px;
+            font-size:18px;
+        }
+
+        .social button{
+            width:48%;
+        }
+
+        a{
+            text-decoration:none;
+        }
+       
+    </style>
+
+</head>
+
+<body>
+
+<div class="login-card">
+
+<div class="text-center">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="#"> <img height="50px" width="50%" src="./S__20307981-removebg-preview.png">
+   
+ Travelly
+</a>
+
+    
+</div>
+
+
+<p class="text-muted">
+เข้าสู่ระบบเพื่อใช้งาน
+</p>
+
+</div>
+
+<div class="mb-3">
+
+<label>Email</label>
+
+<input
+type="email"
+id="email"
+class="form-control"
+placeholder="example@email.com">
+
+</div>
+
+<div class="mb-3">
+
+<label>Password</label>
+
+<input
+type="password"
+id="password"
+class="form-control"
+placeholder="********">
+
+</div>
+
+<div class="d-flex justify-content-between mb-3">
+
+<div>
+
+<input type="checkbox">
+
+จำฉันไว้
+
+</div>
+
+<a href="#">
+
+ลืมรหัสผ่าน?
+
+</a>
+
+</div>
+
+<button
+class="btn btn-primary btn-login"
+onclick="login()">
+
+<a href="Index.html" class="btn btn-primary">
+    เข้าสู่ระบบ
+</a>
+
+
+</button>
+
+<div class="text-center mt-4">
+
+<p>
+
+หรือเข้าสู่ระบบด้วย
+
+</p>
+
+<div class="social d-flex justify-content-between">
+
+<button class="btn btn-danger">
+
+Google
+
+</button>
+
+<button class="btn btn-dark">
+
+Facebook
+
+</button>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="text-center">
+
+ยังไม่มีบัญชี?
+
+<a href="register.html">
+
+สมัครสมาชิก
+
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+function login(){
+
+let email=document.getElementById("email").value;
+
+let password=document.getElementById("password").value;
+
+if(email==""||password==""){
+
+alert("กรุณากรอกข้อมูลให้ครบ");
+
+return;
+
+}
+
+let user=JSON.parse(localStorage.getItem("travelgoUser"));
+
+if(user==null){
+
+alert("ยังไม่มีบัญชี กรุณาสมัครสมาชิก");
+
+return;
+
+}
+
+if(email===user.email && password===user.password){
+
+localStorage.setItem("isLogin","true");
+
+alert("เข้าสู่ระบบสำเร็จ");
+
+window.location.href="index.html";
+
+}else{
+
+alert("อีเมลหรือรหัสผ่านไม่ถูกต้อง");
+
+}
+
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+
+
+
+</body>
+
+</html>

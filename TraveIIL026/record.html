@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="./S__20307981.jpg">
+
+<title>บันทึกการเดินทาง | Travelly</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="index.html"> <img height="50px" width="50%" src="./S__20307981-removebg-preview.png"> Travelly</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+
+<li class="nav-item"><a class="nav-link" href="search.html">ค้นหาเส้นทาง</a></li>
+
+<li class="nav-item"><a class="nav-link" href="detail.html">สถานที่</a></li>
+
+<li class="nav-item"><a class="nav-link" href="cost.html">ค่าใช้จ่าย</a></li>
+
+<li class="nav-item"><a class="nav-link active" href="record.html">บันทึก</a></li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<section class="container py-5">
+
+<h2 class="text-center mb-4">
+
+📝 บันทึกการเดินทาง
+
+</h2>
+
+<div class="record-box">
+
+<div class="mb-3">
+
+<label>ชื่อทริป</label>
+
+<input type="text" id="tripName" class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+<label>วันที่เดินทาง</label>
+
+<input type="date" id="tripDate" class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+<label>สถานที่</label>
+
+<input type="text" id="tripPlace" class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+<label>รายละเอียด</label>
+
+<textarea id="tripDetail" class="form-control" rows="4"></textarea>
+
+</div>
+
+<div class="mb-3">
+
+<label>ความประทับใจ</label>
+
+<select id="tripRate" class="form-select">
+
+<option>⭐⭐⭐⭐⭐</option>
+
+<option>⭐⭐⭐⭐</option>
+
+<option>⭐⭐⭐</option>
+
+<option>⭐⭐</option>
+
+<option>⭐</option>
+
+</select>
+
+</div>
+
+<div class="text-center">
+
+<button class="btn btn-success" onclick="saveTrip()">
+
+💾 บันทึก
+
+</button>
+
+<button class="btn btn-warning" onclick="shareTrip()">
+
+📤 แชร์
+
+</button>
+
+<button class="btn btn-danger" onclick="clearTrip()">
+
+🗑️ ลบข้อมูล
+
+</button>
+
+</div>
+
+</div>
+
+<div class="mt-5">
+
+<h3>📚 ประวัติการเดินทาง</h3>
+
+<div id="history"></div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 TravelGo
+
+</footer>
+
+<script>
+
+function saveTrip(){
+
+const trip={
+
+name:document.getElementById("tripName").value,
+
+date:document.getElementById("tripDate").value,
+
+place:document.getElementById("tripPlace").value,
+
+detail:document.getElementById("tripDetail").value,
+
+rate:document.getElementById("tripRate").value
+
+};
+
+localStorage.setItem("travelTrip",JSON.stringify(trip));
+
+showTrip();
+
+alert("บันทึกข้อมูลเรียบร้อย");
+
+}
+
+function showTrip(){
+
+const data=JSON.parse(localStorage.getItem("travelTrip"));
+
+if(!data) return;
+
+document.getElementById("history").innerHTML=`
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h4>${data.name}</h4>
+
+<p><strong>📅 วันที่ :</strong> ${data.date}</p>
+
+<p><strong>📍 สถานที่ :</strong> ${data.place}</p>
+
+<p><strong>📝 รายละเอียด :</strong> ${data.detail}</p>
+
+<p><strong>⭐ คะแนน :</strong> ${data.rate}</p>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+function clearTrip(){
+
+localStorage.removeItem("travelTrip");
+
+document.getElementById("history").innerHTML="";
+
+document.getElementById("tripName").value="";
+
+document.getElementById("tripDate").value="";
+
+document.getElementById("tripPlace").value="";
+
+document.getElementById("tripDetail").value="";
+
+alert("ลบข้อมูลเรียบร้อย");
+
+}
+
+function shareTrip(){
+
+const data=JSON.parse(localStorage.getItem("travelTrip"));
+
+if(!data){
+
+alert("ยังไม่มีข้อมูล");
+
+return;
+
+}
+
+const text=
+
+`ทริป : ${data.name}
+
+วันที่ : ${data.date}
+
+สถานที่ : ${data.place}
+
+รายละเอียด : ${data.detail}
+
+คะแนน : ${data.rate}`;
+
+navigator.clipboard.writeText(text);
+
+alert("คัดลอกข้อมูลสำหรับแชร์แล้ว");
+
+}
+
+showTrip();
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
